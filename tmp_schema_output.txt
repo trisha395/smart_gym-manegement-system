@@ -1,0 +1,86 @@
+--- Table: users ---
+id - int(11) - NO - PRI - 
+name - varchar(100) - NO -  - 
+email - varchar(100) - NO - UNI - 
+password - varchar(255) - NO -  - 
+role - enum('admin','member') - YES - MUL - member
+created_at - timestamp - NO -  - current_timestamp()
+updated_at - timestamp - NO -  - current_timestamp()
+
+--- Table: members ---
+id - int(11) - NO - PRI - 
+user_id - int(11) - NO - UNI - 
+age - int(11) - YES -  - 
+gender - enum('Male','Female','Other') - YES -  - 
+phone - varchar(20) - YES -  - 
+membership_type - enum('Basic','Premium','Elite') - NO -  - Basic
+start_date - date - NO -  - 
+expiry_date - date - NO -  - 
+status - enum('Active','Inactive','Expired') - YES - MUL - Active
+created_at - timestamp - NO -  - current_timestamp()
+updated_at - timestamp - NO -  - current_timestamp()
+
+--- Table: workout_plans ---
+id - int(11) - NO - PRI - 
+title - varchar(150) - NO -  - 
+description - text - YES -  - 
+exercises - longtext - YES -  - 
+sets - int(11) - YES -  - 3
+reps - int(11) - YES -  - 10
+duration_days - int(11) - YES -  - 30
+assigned_to - int(11) - YES - MUL - 
+created_by - int(11) - NO - MUL - 
+created_at - timestamp - NO -  - current_timestamp()
+updated_at - timestamp - NO -  - current_timestamp()
+
+--- Table: diet_plans ---
+id - int(11) - NO - PRI - 
+title - varchar(150) - NO -  - 
+description - text - YES -  - 
+meals - longtext - YES -  - 
+calories - int(11) - YES -  - 2000
+assigned_to - int(11) - YES - MUL - 
+created_by - int(11) - NO - MUL - 
+created_at - timestamp - NO -  - current_timestamp()
+updated_at - timestamp - NO -  - current_timestamp()
+
+--- Table: attendance ---
+id - int(11) - NO - PRI - 
+member_id - int(11) - NO - MUL - 
+check_in_time - datetime - NO -  - 
+check_out_time - datetime - YES -  - 
+check_in_date - date - NO -  - 
+created_at - timestamp - NO -  - current_timestamp()
+
+--- Table: payments ---
+id - int(11) - NO - PRI - 
+member_id - int(11) - NO - MUL - 
+amount - decimal(10,2) - NO -  - 
+payment_date - date - NO -  - 
+due_date - date - YES -  - 
+status - enum('Paid','Pending','Overdue') - YES -  - Pending
+payment_method - varchar(50) - YES -  - 
+notes - text - YES -  - 
+created_at - timestamp - NO -  - current_timestamp()
+updated_at - timestamp - NO -  - current_timestamp()
+duration_months - int(11) - YES -  - 1
+description - varchar(255) - YES -  - 
+
+--- Table: progress ---
+id - int(11) - NO - PRI - 
+member_id - int(11) - NO - MUL - 
+weight - decimal(5,2) - YES -  - 
+bmi - decimal(5,2) - YES -  - 
+photo_path - varchar(255) - YES -  - 
+notes - text - YES -  - 
+date - date - NO -  - 
+created_at - timestamp - NO -  - current_timestamp()
+
+--- Table: activity_log ---
+id - int(11) - NO - PRI - 
+admin_id - int(11) - NO - MUL - 
+action - varchar(255) - NO -  - 
+description - text - YES -  - 
+ip_address - varchar(45) - YES -  - 
+created_at - timestamp - NO -  - current_timestamp()
+

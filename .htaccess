@@ -1,0 +1,32 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /smart-gym/
+    
+    # Prevent direct access to PHP includes and uploads only (allow assets for CSS/JS)
+    RewriteRule ^(includes|uploads)/ - [F]
+    
+    # Redirect to HTTPS (if needed, comment out for local development)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # Allow these files to be accessed
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Redirect all requests to index.php in root
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options: "nosniff"
+    Header set X-Frame-Options: "SAMEORIGIN"
+    Header set X-XSS-Protection: "1; mode=block"
+    Header set Referrer-Policy: "strict-origin-when-cross-origin"
+</IfModule>
+
+# Disable directory listing
+Options -Indexes
+
+# Set default character encoding
+AddDefaultCharset UTF-8
